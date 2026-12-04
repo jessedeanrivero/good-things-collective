@@ -422,25 +422,11 @@ section.block { padding-block: clamp(56px, 9vw, 112px); border-bottom: 1px solid
   position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border-radius: 4px;
   background: var(--surface); text-decoration: none; color: #f4ecdd;
 }
-.video .frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-.video .frame:hover img { transform: scale(1.025); }
-.video .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.6)); }
-.video .play {
-  position: absolute; z-index: 1; left: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 24px);
-  display: inline-flex; align-items: center; gap: 10px;
-  font: 600 var(--step--1)/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase;
-}
-.video .play i {
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  background: #e3a94a; color: #15130f; font-style: normal;
-}
-.video .play svg { width: 18px; height: 18px; margin-left: 3px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
 .video h3 { font-size: var(--step-1); }
 .video .meta span { color: var(--muted); font-size: var(--step--1); }
 @media (min-width: 760px) { .videos { grid-template-columns: 1fr 1fr; } }
-@media (prefers-reduced-motion: reduce) { .video .frame img { transition: none; } }
 
 /* strip of live-room photos */
 .strip { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr; gap: 8px; margin-top: clamp(32px, 5vw, 56px); }
@@ -593,17 +579,15 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
       </div>
       <div class="videos">
         <article class="video">
-          <a class="frame" data-yt="i5WA8HCE5z0" href="https://www.youtube.com/watch?v=i5WA8HCE5z0" target="_blank" rel="noopener" aria-label="Watch All of My Hope on YouTube">
-            <img src="img/v-aomh.jpg" width="1400" height="440" alt="All of My Hope visualizer by Good Things Collective, Chris McClarney and Jen Holm" loading="lazy">
-            <span class="play"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>Watch on YouTube</span>
-          </a>
+          <div class="frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/i5WA8HCE5z0?rel=0" title="All of My Hope (Visualizer), Good Things Collective" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
           <div class="meta"><h3>All of My Hope</h3><span>Visualizer · with Chris McClarney and Jen Holm</span></div>
         </article>
         <article class="video">
-          <a class="frame" data-yt="VVAMGdYWsWo" href="https://www.youtube.com/watch?v=VVAMGdYWsWo" target="_blank" rel="noopener" aria-label="Watch House of Praise on YouTube">
-            <img src="img/v-hop.jpg" width="1400" height="440" alt="House of Praise official visualizer by Good Things Collective, Janine Jones and Chris McClarney" loading="lazy">
-            <span class="play"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>Watch on YouTube</span>
-          </a>
+          <div class="frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/VVAMGdYWsWo?rel=0" title="House of Praise (Official Visualizer), Good Things Collective" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
           <div class="meta"><h3>House of Praise</h3><span>Official visualizer · with Janine Jones and Chris McClarney</span></div>
         </article>
       </div>
@@ -748,29 +732,6 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
         var r = document.createRange(); r.selectNodeContents(document.getElementById("email-text"));
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       }
-    });
-  }
-
-  // On the real site, swap the video cards for YouTube players.
-  // Inside a preview frame YouTube can't load, so the cards just link out.
-  var framed = false;
-  try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  var previewHost = /claude|anthropic/i.test(location.hostname);
-  if (!framed && !previewHost && /^https?:$/.test(location.protocol)) {
-    document.querySelectorAll(".frame[data-yt]").forEach(function (a) {
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0";
-        f.title = a.getAttribute("aria-label").replace(" on YouTube", "");
-        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        f.allowFullscreen = true;
-        var box = document.createElement("div");
-        box.className = "frame";
-        box.appendChild(f);
-        a.replaceWith(box);
-      });
-      a.querySelector(".play").lastChild.textContent = "Play";
     });
   }
 })();

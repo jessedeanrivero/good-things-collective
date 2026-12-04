@@ -47,23 +47,6 @@
         "Song splits and ownership",
         "Demo recording"
       ],
-      "syllabusSections": [
-        {
-          "@type": "Syllabus",
-          "name": "Unit 1: Worship",
-          "description": "Weeks 1 to 4. What is worship, theology shapes lyrics, writing for the room, worship leader mindset and ministry strategy."
-        },
-        {
-          "@type": "Syllabus",
-          "name": "Unit 2: Songwriting",
-          "description": "Weeks 5 to 8. Philosophy of songwriting and co-writing etiquette, melody, chords and song structure, writing and finishing songs, co-writing debrief and rewrite."
-        },
-        {
-          "@type": "Syllabus",
-          "name": "Unit 3: Recording and release",
-          "description": "Weeks 9 to 12. Rights, splits and ownership, pre-production and planning, demo and share your song, capstone and song portfolio."
-        }
-      ],
       "hasCourseInstance": [
         {
           "@type": "CourseInstance",
@@ -410,22 +393,6 @@ img { max-width: 100%; }
 .notify a:hover { color: var(--accent); }
 @media (max-width: 680px) { .sems { grid-template-columns: 1fr; } }
 
-/* curriculum */
-.units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.unit { display: grid; gap: 10px; align-content: start; padding: 24px 24px 8px 0; }
-.unit + .unit { padding-left: 24px; border-left: 1px solid var(--line); }
-.unit h3 { font-size: var(--step-2); }
-.unit > p { color: var(--muted); font-size: var(--step--1); }
-.unit ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: wk; border-top: 1px solid var(--line); }
-.unit ol[start="5"] { counter-set: wk 4; }
-.unit ol[start="9"] { counter-set: wk 8; }
-.unit ol li { counter-increment: wk; display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.975rem; }
-.unit ol li::before { content: "Wk " counter(wk); color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; padding-top: 1px; }
-@media (max-width: 860px) {
-  .units { grid-template-columns: 1fr; }
-  .unit, .unit + .unit { padding: 24px 0 8px; border-left: 0; }
-}
-
 /* how it works / outcomes */
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 72px); }
 .two > div { display: grid; gap: 14px; align-content: start; min-width: 0; }
@@ -471,7 +438,6 @@ img { max-width: 100%; }
         <p class="lede">A 12-week songwriting cohort for worship leaders and songwriters who want to write songs their church will actually sing. Learn from the writers behind <a href="index.html">Good Things Collective</a>, write with a small group, and finish with a song, a demo and a process you can keep using.</p>
         <div class="ctas">
           <a class="btn solid" href="#semesters">See semesters</a>
-          <a class="btn" href="#curriculum">What you'll learn</a>
         </div>
         <ul class="facts">
           <li><b>12</b><span>weeks</span></li>
@@ -529,51 +495,6 @@ img { max-width: 100%; }
         </article>
       </div>
       <p class="notify">Want to hear when seats open? <a href="https://www.instagram.com/gtcomusic/" target="_blank" rel="noopener">Message us on Instagram</a> and we'll let you know first.</p>
-    </div>
-  </section>
-
-  <section class="block" id="curriculum">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">Curriculum</span>
-        <h2>Twelve weeks, three units</h2>
-        <p>Start with why the church sings, learn to write and co-write songs that serve your people, then take your song all the way to a demo.</p>
-      </div>
-      <div class="units">
-        <section class="unit" aria-labelledby="u1">
-          <span class="label">Unit 1 · Weeks 1–4</span>
-          <h3 id="u1">Worship</h3>
-          <p>Theology and ministry reality.</p>
-          <ol start="1">
-            <li>What is worship?</li>
-            <li>Theology shapes lyrics</li>
-            <li>Writing for the room</li>
-            <li>Worship leader mindset and ministry strategy</li>
-          </ol>
-        </section>
-        <section class="unit" aria-labelledby="u2">
-          <span class="label">Unit 2 · Weeks 5–8</span>
-          <h3 id="u2">Songwriting</h3>
-          <p>Process and collaboration.</p>
-          <ol start="5">
-            <li>Philosophy of songwriting and co-writing etiquette</li>
-            <li>Melody, chords and song structure</li>
-            <li>Writing and finishing songs</li>
-            <li>Co-writing debrief and rewrite</li>
-          </ol>
-        </section>
-        <section class="unit" aria-labelledby="u3">
-          <span class="label">Unit 3 · Weeks 9–12</span>
-          <h3 id="u3">Recording and release</h3>
-          <p>Getting your song out of your head and into the world.</p>
-          <ol start="9">
-            <li>Rights, splits and ownership</li>
-            <li>Pre-production and planning</li>
-            <li>Demo and share your song</li>
-            <li>Capstone and song portfolio</li>
-          </ol>
-        </section>
-      </div>
     </div>
   </section>
 
