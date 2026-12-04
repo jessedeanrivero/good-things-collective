@@ -209,18 +209,27 @@ p { margin: 0; }
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: "left mark right"; align-items: center; gap: 12px 24px; padding-block: 14px;
 }
-.nav .home { grid-area: mark; justify-self: center; }
+.nav .home { grid-area: mark; justify-self: center; display: flex; align-items: center; min-height: 44px; }
 .nav .mark { width: 92px; height: 30px; -webkit-mask-position: center; mask-position: center; }
 .nav ul { list-style: none; display: flex; gap: clamp(14px, 2.6vw, 30px); margin: 0; padding: 0; flex-wrap: wrap; }
 .nav ul.left { grid-area: left; justify-content: flex-end; }
 .nav ul.right { grid-area: right; justify-content: flex-start; }
 .nav a { text-decoration: none; font-size: var(--step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.nav li a { display: inline-flex; align-items: center; min-height: 44px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
+/* phones: one slim row, mark on the left, links on the right */
 @media (max-width: 720px) {
-  .nav .wrap { grid-template-columns: auto auto; grid-template-areas: "mark mark" "left right"; justify-content: center; padding-block: 12px 10px; }
-  .nav ul { gap: 16px; }
+  .nav .wrap { display: flex; align-items: center; gap: 14px; padding-block: 4px; }
+  .nav .home { order: -1; margin-right: auto; }
+  .nav .mark { width: 64px; height: 26px; -webkit-mask-position: left center; mask-position: left center; }
+  .nav ul { gap: 14px; flex-wrap: nowrap; }
+  .nav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+  .nav .hide-sm { display: none; }
 }
-@media (max-width: 400px) { .nav .hide-sm { display: none; } }
+@media (max-width: 370px) { .nav ul { gap: 11px; } .nav a { font-size: 0.74rem; letter-spacing: 0.03em; } }
+/* anchor jumps land below the sticky header */
+[id] { scroll-margin-top: 72px; }
+@media (max-width: 720px) { [id] { scroll-margin-top: 52px; } }
 
 /* hero */
 .hero { position: relative; isolation: isolate; color: var(--on-photo); background: #120f0b; }
@@ -352,7 +361,9 @@ footer .wordmark { width: min(420px, 80%); aspect-ratio: 1400 / 391; height: aut
 footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: var(--step--1); color: var(--muted); }
 footer .row a { text-decoration: none; }
 footer .row a:hover { color: var(--accent); }
-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 0 18px; flex-wrap: wrap; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) { footer .row { flex-direction: column; gap: 8px; } footer nav { display: grid; grid-template-columns: 1fr 1fr; } }
 
 /* base styles the main page gets from the publish skeleton */
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -374,10 +385,16 @@ img { max-width: 100%; }
 .facts li { display: grid; gap: 2px; }
 .facts b { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
 .facts span { font-size: var(--step--1); color: var(--muted); }
-@media (max-width: 760px) { .c-hero-grid { grid-template-columns: 1fr; } .c-hero-photo img { height: 300px; object-position: 50% 30%; } }
+@media (max-width: 760px) {
+  .c-hero { padding-top: 20px; }
+  .c-hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .c-hero-photo { order: -1; }
+  .c-hero-photo img { height: 210px; object-position: 50% 42%; }
+  .c-hero .sm-hide { display: none; }
+}
 
 /* semester cards */
-.sems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 24px); }
+.sems { display: grid; max-width: 640px; }
 .sem { display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; padding: clamp(20px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .sem-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sem h3 { font-size: var(--step-2); }
@@ -387,11 +404,7 @@ img { max-width: 100%; }
 .sem-list li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .sem-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
 .price { font-size: var(--step--1); color: var(--muted); }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; filter: none; }
-.notify { margin-top: 22px; color: var(--muted); }
-.notify a { color: var(--fg); text-underline-offset: 3px; }
-.notify a:hover { color: var(--accent); }
-@media (max-width: 680px) { .sems { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .sem-foot .btn { width: 100%; justify-content: center; } }
 
 /* how it works / outcomes */
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 72px); }
@@ -411,6 +424,7 @@ img { max-width: 100%; }
 .faq summary::after { content: "+"; font-family: var(--body); color: var(--accent); font-size: 1.4rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { padding: 0 0 16px; color: var(--muted); max-width: 62ch; }
+@media (max-width: 600px) { .faq summary { font-size: 1.1875rem; } }
 </style>
 </head>
 <body>
@@ -433,7 +447,7 @@ img { max-width: 100%; }
   <section class="c-hero">
     <div class="wrap c-hero-grid">
       <div class="c-hero-copy">
-        <span class="label">Songwriting cohort for worship leaders</span>
+        <span class="label">Songwriting cohort<span class="sm-hide"> for worship leaders</span></span>
         <h1>The GTCo Songwriting Cohort</h1>
         <p class="lede">A 12-week songwriting cohort for worship leaders and songwriters who want to write songs their church will actually sing. Learn from the writers behind <a href="index.html">Good Things Collective</a>, write with a small group, and finish with a song, a demo and a process you can keep using.</p>
         <div class="ctas">
@@ -461,10 +475,10 @@ img { max-width: 100%; }
       <div class="sems">
         <article class="sem">
           <div class="sem-top">
-            <span class="label">Spring semester</span>
+            <span class="label">Next semesters</span>
             <span class="pill">Opening soon</span>
           </div>
-          <h3>Spring 2027</h3>
+          <h3>Spring 2027 · Fall 2027</h3>
           <ul class="sem-list">
             <li>12 weeks, three units</li>
             <li>Small group and co-writing group</li>
@@ -472,29 +486,14 @@ img { max-width: 100%; }
             <li>Final showcase and certificate</li>
           </ul>
           <div class="sem-foot">
-            <span class="price">Pricing announced soon</span>
-            <button class="btn solid" type="button" id="buy-spring" disabled>Reserve a seat</button>
-          </div>
-        </article>
-        <article class="sem">
-          <div class="sem-top">
-            <span class="label">Fall semester</span>
-            <span class="pill">Opening soon</span>
-          </div>
-          <h3>Fall 2027</h3>
-          <ul class="sem-list">
-            <li>12 weeks, three units</li>
-            <li>Small group and co-writing group</li>
-            <li>Weekly feedback from leaders</li>
-            <li>Final showcase and certificate</li>
-          </ul>
-          <div class="sem-foot">
-            <span class="price">Pricing announced soon</span>
-            <button class="btn solid" type="button" id="buy-fall" disabled>Reserve a seat</button>
+            <span class="price">Dates and pricing announced soon</span>
+            <a class="btn solid" href="https://www.instagram.com/gtcomusic/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              Get notified
+            </a>
           </div>
         </article>
       </div>
-      <p class="notify">Want to hear when seats open? <a href="https://www.instagram.com/gtcomusic/" target="_blank" rel="noopener">Message us on Instagram</a> and we'll let you know first.</p>
     </div>
   </section>
 
