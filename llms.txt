@@ -3,8 +3,8 @@
 > Good Things Collective (GTCo) is a worship music community based in Franklin, Tennessee, founded in 2025 by Chris McClarney (of Jesus Culture and Church of the City) and Jesse Phillips. The collective brings together worship leaders, artists and songwriters to create Christian worship songs for the local church.
 
 ## Pages
-- [Home](https://YOUR-DOMAIN.com/): About the collective, songs, videos, chord charts and multitracks, booking
-- [GTCo Songwriting Cohort](https://YOUR-DOMAIN.com/cohort.html): 12-week songwriting course for worship leaders, spring and fall semesters
+- [Home](https://gtcomusic.com/): About the collective, songs, videos, chord charts and multitracks, booking
+- [GTCo Songwriting Cohort](https://gtcomusic.com/cohort.html): 12-week songwriting course for worship leaders, spring and fall semesters
 
 ## Songs
 - All of My Hope (2025), with Chris McClarney and Jen Holm: https://open.spotify.com/album/78K5ZvUHg5AlyrbUCZ2ReS
